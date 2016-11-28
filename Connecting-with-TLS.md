@@ -28,5 +28,5 @@ openssl pkcs12 -export -out store.p12 -inkey key.pem -in cert.pem -certfile ca.p
 ```
 3. Expose the following Java properties to TeamCity:
 ```bash
-export TEAMCITY_SERVER_OPTS="${TEAMCITY_SERVER_OPTS} -Djavax.net.ssl.keyStore=/path/to/your/store.p12 -Djavax.net.ssl.keyStoreType=pkcs12 -Djavax.net.ssl.keyStorePassword=the_password"
+export TEAMCITY_SERVER_OPTS="${TEAMCITY_SERVER_OPTS} \"-Djavax.net.ssl.keyStore=/path/to/your/store.p12\" \"-Djavax.net.ssl.keyStoreType=pkcs12\" \"-Djavax.net.ssl.keyStorePassword=the password\""
 ```
