@@ -18,15 +18,19 @@ Client key store are also only useful if you plan to do client authentication. *
 
 ## Configuration example
 This sample setup extends the official [tutorial to secure Docker TCP sockets](https://docs.docker.com/engine/security/https/) to configure both server and client TLS authentication.
+
 1. Import Docker CA in default Java trustore file (the certificate alias is for your personal convenience):
-```bash
+
+    ```bash
 keytool -keystore ${JAVA_HOME}/jre/lib/security/cacerts -importcert -alias dockerca -file ca.pem
-```
+    ```
+
 2. Setup the client certificate and private key in a PKCS#12 store (you will need to specify a store password):
-```bash
+    ```bash
 openssl pkcs12 -export -out store.p12 -inkey key.pem -in cert.pem -certfile ca.pem
-```
+    ```
+
 3. Expose the following Java properties to TeamCity:
-```bash
+    ```bash
 export TEAMCITY_SERVER_OPTS="${TEAMCITY_SERVER_OPTS} \"-Djavax.net.ssl.keyStore=/path/to/your/store.p12\" \"-Djavax.net.ssl.keyStoreType=pkcs12\" \"-Djavax.net.ssl.keyStorePassword=the password\""
-```
+    ```
