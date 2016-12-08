@@ -21,3 +21,13 @@ If a specific failure condition is encountered for a specific cloud agent during
 A cloud agent in error state will effectively prevent creating any more agent of the same cloud image. This is actually mandatory for dealing with permanent (eg. invalid container configuration), or long lasting failure conditions: the cloud manager must be prevented to create an arbitrary amount of cloud agent instance (and ultimately, Docker containers) to replace the defective one.
 
 Upon each Docker synchronization, cloud agent in error state (and their corresponding containers if any) will be removed, thus allowing new cloud agent to be started for a possible recovery.
+
+### Thread safety
+As required from the cloud API, the cloud client must use asynchronous operations to manage cloud images and cloud agent instances.
+
+In order to enforce consistency with the client internal meta-data, but also with the Docker Daemon itself, the currently threading model has been implemented:
+- Operations related to different cloud agent instances (respectively, Docker containers) can be fully parallelized.
+- Operations related to a single cloud agent instance must be synchronously handled: at most one of them can be scheduled, the others will be queued.
+- Operations related to the general cloud client life-cycle (initialization, synchronization with Docker,...) are executed are executed only when no other operation is running.
+
+All of the operations are expected to be executed in a relatively short time frame, with the exception of creating the Docker containers which may involves pulling  images from a Docker repository.
