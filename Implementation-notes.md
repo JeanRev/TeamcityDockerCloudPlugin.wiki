@@ -22,7 +22,7 @@ A cloud agent in error state will effectively prevent creating any more agent of
 
 Upon each Docker synchronization, cloud agent in error state (and their corresponding containers if any) will be removed, thus allowing new cloud agent to be started for a possible recovery.
 
-### Thread safety
+## Thread safety
 As required from the cloud API, the cloud client must use asynchronous operations to manage cloud images and cloud agent instances.
 
 In order to enforce consistency with the client internal meta-data, but also with the Docker Daemon itself, the currently threading model has been implemented:
