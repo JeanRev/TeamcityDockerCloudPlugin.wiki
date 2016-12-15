@@ -1,5 +1,5 @@
 # How-To
-To use Docker-In-Docker you should start with a Docker image container the Docker client and, depending on your requirements, the Docker daemon binaries. The [Official TeamCity Agent](https://hub.docker.com/r/jetbrains/teamcity-agent) images already contains both, as well as general instruction on how to use them.
+To use Docker-In-Docker you should start with a Docker image containing the Docker client and, depending on your requirements, the Docker daemon binaries. The [Official TeamCity Agent](https://hub.docker.com/r/jetbrains/teamcity-agent) images already contains both, as well as general instruction on how to use them.
 
 ## Docker client only setup
 The safest way of using Docker-In-Docker is to bind the Daemon Unix Domain socket to the container, or to remotely access a Daemon using TCP sockets.
