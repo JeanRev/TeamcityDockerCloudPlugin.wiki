@@ -16,7 +16,7 @@ If you really want to go this way, the corresponding setup is nevertheless relat
 - Enable the privileged flag.
 
     ![Setting the Docker-In-Docker environment variable.](https://tc.var.run/vr_static/set_privileged_flag.png)
-- Activate the startup of the daemon by setting the `DOCKER_IN_DOCKER` environment variable to the value _true_.
+- Activate the startup of the daemon by setting the `DOCKER_IN_DOCKER` environment variable to the value _start_.
 
     ![Setting the Docker-In-Docker environment variable.](https://tc.var.run/vr_static/start_daemon_env.png)
 
