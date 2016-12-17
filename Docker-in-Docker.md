@@ -1,16 +1,14 @@
 # How-To
-To use Docker-In-Docker you should start with a Docker image containing the Docker client and, depending on your requirements, the Docker daemon binaries. The [Official TeamCity Agent](https://hub.docker.com/r/jetbrains/teamcity-agent) images already contains both, as well as general instruction on how to use them.
+To use Docker-In-Docker you will need a Docker image containing the Docker client and, depending on your requirements, the Docker daemon binaries. The [Official TeamCity Agent](https://hub.docker.com/r/jetbrains/teamcity-agent) images already provides both, as well as general instruction on how to use them.
 
 ## Docker client only setup
-The safest way of using Docker-In-Docker is to bind the Daemon Unix Domain socket to the container, or to remotely access a Daemon using TCP sockets.
+The simplest (and safest) way of using Docker-In-Docker is to remotely connect to a daemon running on another host, either through TCP sockets, or by binding the Docker socket file of the parent host.
 
-To bind the Daemon Unix socket, simply add it to the list of volumes in the image settings:
+To make available the Daemon Unix socket, simply add it to the list of volumes in the image settings:
 ![Binding the Daemon Unix Domain socket](https://tc.var.run/vr_static/bind_docker_socket.png)
 
-Connecting to a remote Deamon with TCP is usually straightforward (unless you have some specific network setup, and/or TLS enabled sockets).
-
 ## Docker client and daemon setup
-Starting a Docker daemon inside a Docker container is something you should consider very carefully. Several things may not work as you expect, as detailed in this [blog post](https://jpetazzo.github.io/2015/09/03/do-not-use-docker-in-docker-for-ci) (a must-read) from a Docker contributor.
+Starting a Docker daemon inside a Docker container is something you should consider carefully. Several things may not work as you expect, as detailed in this [blog post](https://jpetazzo.github.io/2015/09/03/do-not-use-docker-in-docker-for-ci) (a must-read) from a Docker contributor.
 
 If you really want to go this way, the corresponding setup is nevertheless relatively simple using the official TeamCity agent images:
 - Enable the privileged flag.
